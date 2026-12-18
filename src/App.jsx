@@ -28,6 +28,13 @@ const logo = {
   Express: "express/express-original",
   Git: "git/git-original",
   GitHub: "github/github-original",
+  Bootstrap: "bootstrap/bootstrap-original",
+  MongoDB: "mongodb/mongodb-original",
+  "Python CGI": "python/python-original",
+  "VS Code": "vscode/vscode-original",
+  PyCharm: "pycharm/pycharm-original",
+  Postman: "postman/postman-original",
+  XAMPP: "xampp/xampp-original",
 };
 const ring = [
   "React",
@@ -67,18 +74,7 @@ const projects = [
     solution:
       "The full procurement flow in one system: suppliers, requisitions, RFQ, quotations, purchase orders, quality control and goods receipt.",
   },
-  {
-    title: "StaffFlow",
-    sub: "Employee and location management",
-    img: "images/staffflow.png",
-    tools: MERN,
-    demo: "https://staffflow-harini5456.netlify.app/",
-    repo: repo("StaffFlow"),
-    problem:
-      "Employee records and location details were hard to keep consistent and searchable.",
-    solution:
-      "A single dashboard that manages employee records along with country, state and district data.",
-  },
+
   {
     title: "StationeryPro ERP",
     sub: "Stationery business management",
@@ -91,6 +87,19 @@ const projects = [
     solution:
       "Admin login, dashboard, billing, invoice generation and invoice history in one app.",
   },
+  {
+    title: "StaffFlow",
+    sub: "Employee and location management",
+    img: "images/staffflow.png",
+    tools: MERN,
+    demo: "https://staffflow-harini5456.netlify.app/",
+    repo: repo("StaffFlow"),
+    problem:
+      "Employee records and location details were hard to keep consistent and searchable.",
+    solution:
+      "A single dashboard that manages employee records along with country, state and district data.",
+  },
+
   {
     title: "MovieX",
     sub: "Online theatre booking system",
@@ -108,59 +117,63 @@ const projects = [
 const skillGroups = [
   {
     name: "Frontend",
-    items: ["React", "JavaScript", "HTML", "CSS"],
-    note: "Responsive, component-based interfaces",
+    items: ["React", "JavaScript", "HTML", "CSS", "Bootstrap"],
+    note: "Responsive interfaces and component-based web development",
   },
   {
     name: "Backend",
-    items: ["Node.js", "Express"],
-    note: "Server logic, REST APIs, authentication",
+    items: ["Node.js", "Express", "Python CGI"],
+    note: "Server-side development, REST APIs and application logic",
   },
   {
     name: "Databases",
-    items: ["MySQL"],
-    note: "Schema design, queries, relational workflows",
+    items: ["MySQL", "MongoDB"],
+    note: "Relational databases, queries and database management",
   },
   {
-    name: "Languages",
-    items: ["Python", "JavaScript"],
-    note: "AI features, CGI scripting, application logic",
+    name: "Programming Languages",
+    items: ["JavaScript", "Python"],
+    note: "Application development and scripting",
   },
   {
-    name: "Tools",
-    items: ["Git", "GitHub"],
-    note: "Version control and deployment",
+    name: "Development Tools",
+    items: ["Git", "GitHub", "VS Code", "Postman", "PyCharm", "XAMPP"],
+    note: "Coding, version control, API testing and local development",
   },
 ];
 
 const journey = [
   {
-    when: "Foundation",
+    when: "2024 · Foundation",
     title: "Started B.Sc. Computer Science",
-    text: "Built core programming and database fundamentals at Government Arts and Science College for Women.",
+    text: "Built core programming and database fundamentals at Government Arts and Science College for Women, Coimbatore.",
   },
   {
-    when: "Training",
+    when: "May – July 2026 · Training",
     title: "Full Stack Web Development at TechVolt",
-    text: "Learned HTML, CSS, JavaScript, Python and MySQL, then built MovieX, a theatre booking system.",
+    text: "Learned HTML, CSS, Bootstrap, JavaScript, Python, Python CGI and MySQL. Applied these skills to develop MovieX, a theatre booking system.",
   },
   {
-    when: "Building",
-    title: "Moved to React, Node.js and Express",
-    text: "Built StaffFlow, StationeryPro ERP and ProcureFlow SRM and deployed them live.",
-  },
-  {
-    when: "November 2026",
+    when: "November – December 2026 · Internship",
     title: "Software Development Intern, Adhoc Softwares",
-    text: "Worked on ERP development, role-based access and AI features, including the Harini Enterprises ERP.",
+    text: "Gained practical experience in software development, ERP workflows, authentication, role-based access and AI-powered features while contributing to the Harini Enterprises ERP.",
   },
   {
-    when: "Next",
-    title: "Junior developer role",
-    text: "Looking for a team where I can keep learning and ship real products.",
+    when: "Building · Full Stack Development",
+    title: "Moved to React, Node.js and Express",
+    text: "Expanded my full-stack development skills and built StaffFlow, StationeryPro ERP and ProcureFlow SRM, developing and deploying practical business applications.",
+  },
+  {
+    when: "2026 – Present · Ongoing Project",
+    title: "Developing Elivix",
+    text: "Currently developing Elivix, a Student & Alumni Career Connect Platform featuring mentor connect, alumni networking, student marketplace, career opportunities and academic support.",
+  },
+  {
+    when: "Next · Career Goal",
+    title: "Seeking Internship Opportunities",
+    text: "Looking for an opportunity to strengthen my full-stack development skills, contribute to real-world projects and grow as a software developer.",
   },
 ];
-
 const contribs = [
   {
     repo: "hariniharini5456-jpg/hariniharini5456-jpg",
@@ -716,7 +729,7 @@ function GitHubSection() {
         ]);
         if (!off && Array.isArray(r)) {
           setUser(u);
-          setRepos(r);
+          setRepos(r.filter((repo) => repo.name !== "rini-3d-portfolio"));
         } else if (!off) setRepos([]);
       } catch {
         if (!off) setRepos([]);
@@ -734,22 +747,7 @@ function GitHubSection() {
         title="GitHub and contributions"
         lead="My profile, recent repositories and development activity."
       />
-      <Reveal>
-        <div className="stats">
-          <div>
-            <b>{user ? user.public_repos : "5+"}</b>Public repositories
-          </div>
-          <div>
-            <b>{user ? user.followers : "—"}</b>Followers
-          </div>
-          <div>
-            <b>{repos ? stars : "—"}</b>Stars earned
-          </div>
-          <div>
-            <b>5</b>Projects built
-          </div>
-        </div>
-      </Reveal>
+
       <Reveal>
         <div className="repos">
           {repos && repos.length > 0
@@ -1030,7 +1028,10 @@ export default function App() {
             problems into working web applications with React, Node.js, Express
             and MySQL.
           </p>
-          <a className="btn" href="/resume.jpg" download>
+          <a
+            className="btn"
+            href="/resume.pdf"
+            download="Harini_M_ATS_Resume.pdf">
             Download resume
           </a>
           <Btn href={GITHUB} ghost>
@@ -1163,7 +1164,8 @@ export default function App() {
               <div>
                 <h3>Software Development Intern</h3>
                 <p className="meta">
-                  Adhoc Softwares Pvt. Ltd., Coimbatore · November 2026
+                  Adhoc Softwares Pvt. Ltd., Coimbatore · 02 November – 02
+                  December 2026
                 </p>
                 <p>Responsibilities and contributions:</p>
                 <ul>
@@ -1198,18 +1200,37 @@ export default function App() {
           <Tilt>
             <div className="split">
               <div>
-                <h3>Software Development Intern</h3>
+                <h3>Full Stack Web Development Intern</h3>
+
                 <p className="meta">TechVolt Software Pvt. Ltd., Coimbatore</p>
 
                 <p>Internship experience:</p>
                 <ul>
-                  <li>Practical exposure to software development</li>
-                  <li>Hands-on learning in web technologies</li>
-                  <li>Worked on application development activities</li>
+                  <li>Hands-on experience in full stack web development</li>
+                  <li>Worked with HTML, CSS, JavaScript and Python</li>
+                  <li>Developed application features using web technologies</li>
                 </ul>
 
                 <p className="meta" style={{ marginTop: "12px" }}>
-                  Internship period: Add your actual dates
+                  Technologies Studied:
+                </p>
+
+                <div className="tags">
+                  {[
+                    "HTML",
+                    "CSS",
+                    "Bootstrap",
+                    "JavaScript",
+                    "Python",
+                    "Python CGI",
+                    "MySQL",
+                  ].map((t) => (
+                    <span key={t}>{t}</span>
+                  ))}
+                </div>
+
+                <p className="meta" style={{ marginTop: "12px" }}>
+                  Internship period: 04 May – 02 July 2026
                 </p>
               </div>
 
